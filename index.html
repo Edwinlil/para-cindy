@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Cindy</title>
+    <style>
+        body {
+            background-color: #f9f1f1;
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .envelope {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid #e0b0b0;
+            position: relative;
+        }
+
+        .envelope::before {
+            content: "♥";
+            color: #d63384;
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            color: #b91d47;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #4a4a4a;
+            line-height: 1.6;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .highlight {
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 30px;
+            font-style: italic;
+            color: #888;
+        }
+
+        .btn-love {
+            background-color: #d63384;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-love:hover {
+            transform: scale(1.1);
+            background-color: #b91d47;
+        }
+
+        /* Pequeña animación de corazones */
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            animation: float 2s ease-in forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope" id="card">
+        <h1>Hola, mi Cindy</h1>
+        
+        <p>No hace falta que sea una fecha marcada en el calendario para decirte lo que siento. A veces, en el silencio de un día cualquiera, me doy cuenta de lo <strong>afortunado</strong> que soy de tenerte a mi lado.</p>
+        
+        <p>Haces que todo sea más bonito, más fácil y mucho más especial. Quería recordarte hoy, simplemente porque sí, que <span class="highlight">te amo con todo mi corazón</span>.</p>
+        
+        <p>Gracias por ser tú, por tu sonrisa y por cada momento que compartimos.</p>
+
+        <button class="btn-love" onclick="addHeart()">Haz clic aquí ♥</button>
+
+        <div class="footer">
+            Con amor, siempre.
+        </div>
+    </div>
+
+    <script>
+        function addHeart() {
+            const card = document.getElementById('card');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '♥';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = '50%';
+            card.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
